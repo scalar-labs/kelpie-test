@@ -1125,5 +1125,12 @@
       "phantom-write": "FAIL",
       "write-skew": "PASS"
     }
+  },
+  {
+    "date": "2026-11-29",
+    "tests": {
+      "phantom-write": "PASS",
+      "write-skew": "PASS"
+    }
   }
 ]
