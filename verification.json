@@ -1146,5 +1146,12 @@
       "phantom-write": "FAIL",
       "write-skew": "FAIL"
     }
+  },
+  {
+    "date": "2026-12-02",
+    "tests": {
+      "phantom-write": "PASS",
+      "write-skew": "PASS"
+    }
   }
 ]
