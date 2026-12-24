@@ -197,6 +197,30 @@ jobs:
             "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/jobs" \
             --jq '.jobs[] | select(.name | startswith("verify (")) | .name | sub("^verify \\("; "") | sub("\\)$"; "")')
 
+
+          # Link to the job page (its console shows the last 300 lines of kelpie.log)
+          jobs=$(gh api --paginate \
+            "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/jobs" \
+            --jq '[.jobs[] | select(.name | startswith("verify (")) | {key: (.name | sub("^verify \\("; "") | sub("\\)$"; "")), value: .html_url}] | from_entries' \
+            | jq -s 'add // {}')
+
+          # Link to the verification-logs-<name> artifact
+          arts=$(gh api --paginate \
+            "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" \
+            --jq '[.artifacts[] | select(.name | startswith("verification-logs-")) | {key: (.name | ltrimstr("verification-logs-")), value: {id, size: .size_in_bytes}}] | from_entries' \
+            | jq -s 'add // {}')
+
+          RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          # Helper function to print the links to jobs pages and artifacts
+          entry() {
+            local name="$1" extra="${2:-}" url art
+            url=$(jq -r --arg n "$name" '.[$n] // empty' <<<"$jobs")
+            art=$(jq -r --arg n "$name" --arg run "$RUN_URL" '.[$n] // empty
+              | "<\($run)/artifacts/\(.id)|logs> (\(if .size >= 1073741824 then "\(.size * 10 / 1073741824 | floor / 10) GB" elif .size >= 1048576 then "\(.size / 1048576 | floor) MB" else "\(.size / 1024 | floor) KB" end))"' <<<"$arts")
+            printf -- '- <%s|%s>%s' "${url:-$RUN_URL}" "$name" "$extra"
+            if [ -n "$art" ]; then printf ' · %s' "$art"; fi
+          }
+
           found=""
           for file in results/result-*.txt; do
             [ -f "$file" ] || continue
@@ -206,15 +230,15 @@ jobs:
               found="${found} ${name}"
               case "$status" in
                 success) successes="${successes}- ${name}\n" ;;
-                timeout) timeouts="${timeouts}- ${name}\n" ;;
-                *)       failures="${failures}- ${name}\n" ;;
+                timeout) timeouts="${timeouts}$(entry "$name")\n" ;;
+                *)       failures="${failures}$(entry "$name")\n" ;;
               esac
             done < "$file"
           done
 
           for test in $expected; do
             if ! echo "$found" | grep -qw "$test"; then
-              timeouts="${timeouts}- ${test} (no result)\n"
+              timeouts="${timeouts}$(entry "$test" " (no result)")\n"
             fi
           done
 
@@ -224,7 +248,6 @@ jobs:
             icon=":white_check_mark:"
           fi
 
-          RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 
           {
             echo "message<<EOF"
