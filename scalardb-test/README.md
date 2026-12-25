@@ -3,6 +3,7 @@
 ## Usage
 1. Set up an environment
     - This job requires a client to execute this job and Cassandra cluster or Cosmos DB which can be accessed from the client
+    - JDK 21 or later is required to build and run this job
 
 2. Build
     ```console
