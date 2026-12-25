@@ -51,5 +51,5 @@ shadowJar {
     zip64 true
 }
 
-sourceCompatibility = 1.8
-targetCompatibility = 1.8
+sourceCompatibility = 21
+targetCompatibility = 21
