@@ -12009,5 +12009,82 @@
         "max_ms": 632
       }
     ]
+  },
+  {
+    "date": "2026-12-27",
+    "results": [
+      {
+        "concurrency": 1,
+        "throughput": 392.835,
+        "succeeded": 78567,
+        "failed": 0,
+        "mean_ms": 2.534,
+        "sd_ms": 1.821,
+        "p50_ms": 2,
+        "p90_ms": 3,
+        "p99_ms": 5,
+        "max_ms": 231
+      },
+      {
+        "concurrency": 2,
+        "throughput": 609.585,
+        "succeeded": 121917,
+        "failed": 4,
+        "mean_ms": 3.265,
+        "sd_ms": 2.039,
+        "p50_ms": 3,
+        "p90_ms": 4,
+        "p99_ms": 6,
+        "max_ms": 111
+      },
+      {
+        "concurrency": 4,
+        "throughput": 958.595,
+        "succeeded": 191719,
+        "failed": 11,
+        "mean_ms": 4.152,
+        "sd_ms": 2.284,
+        "p50_ms": 4,
+        "p90_ms": 5,
+        "p99_ms": 8,
+        "max_ms": 110
+      },
+      {
+        "concurrency": 8,
+        "throughput": 1141.915,
+        "succeeded": 228383,
+        "failed": 18,
+        "mean_ms": 6.973,
+        "sd_ms": 3.927,
+        "p50_ms": 7,
+        "p90_ms": 9,
+        "p99_ms": 16,
+        "max_ms": 272
+      },
+      {
+        "concurrency": 16,
+        "throughput": 1221.39,
+        "succeeded": 244278,
+        "failed": 45,
+        "mean_ms": 13.052,
+        "sd_ms": 5.632,
+        "p50_ms": 12,
+        "p90_ms": 18,
+        "p99_ms": 29,
+        "max_ms": 204
+      },
+      {
+        "concurrency": 32,
+        "throughput": 1248.5,
+        "succeeded": 249700,
+        "failed": 103,
+        "mean_ms": 25.532,
+        "sd_ms": 10.709,
+        "p50_ms": 24,
+        "p90_ms": 37,
+        "p99_ms": 61,
+        "max_ms": 254
+      }
+    ]
   }
 ]
